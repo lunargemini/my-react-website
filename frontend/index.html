@@ -1,0 +1,926 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Computer-Based Learning Tool</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+    body {
+       
+    margin: 0;
+    min-height: 100vh;
+
+    font-family: Arial, sans-serif;
+
+    background: linear-gradient(
+        135deg,
+        #dff6ff,
+        #f3e8ff
+    );
+
+    overflow-x: hidden;
+}
+        /* =========================
+   NAVIGATION BAR
+========================= */
+
+.navbar {
+    width: 100%;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+    position: relative;
+    z-index: 10;
+}
+
+.navbar h2 {
+    color: #4f6fdc;
+    margin: 0;
+    font-size: 24px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #243b64;
+    font-weight: bold;
+}
+
+.nav-links a:hover {
+    color: #4f6fdc;
+}
+
+@media (max-width: 700px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+}
+
+/* =========================
+   HOME / HERO SECTION
+========================= */
+
+.hero {
+    min-height: 430px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 70px 20px;
+    background: linear-gradient(
+        135deg,
+        #667eea,
+        #764ba2,
+        #f093fb
+    );
+    color: white;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+.hero-content h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+    line-height: 1.3;
+}
+
+.hero-content p {
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.hero-button {
+    display: inline-block;
+    padding: 14px 32px;
+    background: white;
+    color: #5b55c7;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 30px;
+    transition: 0.3s;
+}
+
+.hero-button:hover {
+    background: #ffe082;
+    transform: translateY(-3px);
+}
+
+@media (max-width: 600px) {
+    .hero-content h1 {
+        font-size: 30px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+    }
+}
+
+/* =========================
+   ABOUT US SECTION
+========================= */
+
+.about-section {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 45px 30px;
+    text-align: center;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    position: relative;
+    z-index: 1;
+}
+
+.about-section h2 {
+    color: #4f6fdc;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.about-section p {
+    color: #444;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* =========================
+   FEATURES SECTION
+========================= */
+
+.features-section {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 40px 25px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.features-section h2 {
+    color: #4f6fdc;
+    font-size: 32px;
+    margin-bottom: 35px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.feature-card {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    transition: transform 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-6px);
+}
+
+.feature-card h3 {
+    color: #5b55c7;
+    margin-bottom: 15px;
+}
+
+.feature-card p {
+    color: #555;
+    line-height: 1.6;
+}
+
+@media (max-width: 650px) {
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================
+   CONTACT US SECTION
+========================= */
+
+.contact-section {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 45px 25px;
+    text-align: center;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    position: relative;
+    z-index: 1;
+}
+
+.contact-section h2 {
+    color: #4f6fdc;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.contact-section p {
+    color: #444;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.contact-section a {
+    color: #5b55c7;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.contact-section a:hover {
+    text-decoration: underline;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+    width: 100%;
+    padding: 25px 15px;
+    margin-top: 40px;
+    text-align: center;
+    background: #243b64;
+    color: white;
+    position: relative;
+    z-index: 2;
+}
+
+.footer p {
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+        /* =========================
+           BACKGROUND ANIMATION
+        ========================= */
+
+        .circle {
+          position: absolute;
+z-index: 0;
+pointer-events: none;
+
+            border-radius: 50%;
+
+            opacity: 0.35;
+
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .circle1 {
+            width: 180px;
+            height: 180px;
+
+            background: #9bdcff;
+
+            top: 10%;
+            left: 8%;
+        }
+
+        .circle2 {
+            width: 140px;
+            height: 140px;
+
+            background: #d5a7ff;
+
+            bottom: 10%;
+            right: 10%;
+
+            animation-delay: 2s;
+        }
+
+        .circle3 {
+            width: 90px;
+            height: 90px;
+
+            background: #a8e6cf;
+
+            top: 15%;
+            right: 20%;
+
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+
+            0% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-25px);
+            }
+
+            100% {
+                transform: translateY(0);
+            }
+
+        }
+
+        /* =========================
+           MAIN CONTAINER
+        ========================= */
+
+       
+.container {
+    width: min(430px, 90%);
+    margin: 50px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18);
+    text-align: center;
+    animation: formAppear 1s ease;
+    position: relative;
+    z-index: 2;
+}
+
+        @keyframes formAppear {
+
+            0% {
+                opacity: 0;
+                transform: translateY(60px) scale(0.9);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+
+        }
+
+        /* =========================
+           TITLE
+        ========================= */
+
+        h1 {
+            color: #243b64;
+
+            font-size: 32px;
+
+            margin-bottom: 8px;
+
+            animation: titleAppear 1.2s ease;
+        }
+
+        @keyframes titleAppear {
+
+            0% {
+                opacity: 0;
+                transform: translateX(-40px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+
+        }
+
+        .subtitle {
+            color: #666;
+
+            margin-bottom: 25px;
+        }
+
+        /* =========================
+           LOGIN FORM
+        ========================= */
+
+        .login-box h2 {
+            color: #243b64;
+
+            margin-bottom: 8px;
+        }
+
+        .login-box p {
+            color: #666;
+        }
+
+        .input-group {
+            margin: 18px 0;
+
+            position: relative;
+        }
+
+        input {
+            width: 100%;
+
+            padding: 15px;
+
+            border: 2px solid #ddd;
+
+            border-radius: 12px;
+
+            outline: none;
+
+            font-size: 16px;
+
+            transition: 0.3s ease;
+        }
+
+        input:focus {
+            border-color: #4f6fdc;
+
+            box-shadow:
+                0 0 10px rgba(79, 111, 220, 0.25);
+
+            transform: scale(1.02);
+        }
+
+        /* =========================
+           BUTTONS
+        ========================= */
+
+        button {
+            width: 100%;
+
+            padding: 15px;
+
+            margin-top: 12px;
+
+            border: none;
+
+            border-radius: 12px;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition:
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 8px 18px rgba(0, 0, 0, 0.18);
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+        .login {
+            background: #4f6fdc;
+
+            color: white;
+        }
+
+        .create {
+            background: #f39c5a;
+
+            color: white;
+        }
+
+        /* =========================
+           MESSAGE
+        ========================= */
+
+        #message {
+            margin-top: 15px;
+
+            font-weight: bold;
+
+            min-height: 20px;
+        }
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 500px) {
+
+            .container {
+                width: 90%;
+
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+            .about-section,
+            .contact-section {
+                width: 90%;
+                padding: 30px 20px;
+            }
+
+            .features-section {
+                width: 100%;
+                padding: 30px 15px;
+            }
+
+            .navbar h2 {
+                font-size: 21px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+    <body>
+        <div class="circle circle1"></div>
+<div class="circle circle2"></div>
+<div class="circle circle3"></div>
+
+    <!-- NAVIGATION BAR -->
+
+    <nav class="navbar">
+
+        <h2>📚 Learning Platform</h2>
+
+        <div class="nav-links">
+
+            <a href="#home">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#features">Features</a>
+            <a href="#contact">Contact Us</a>
+            <a href="#loginSection">Login</a>
+
+        </div>
+
+    </nav>
+
+<!-- HOME SECTION -->
+
+<section id="home" class="hero">
+
+    <div class="hero-content">
+
+        <h1>Welcome to Our Learning Platform! 📚</h1>
+
+        <p>
+            Discover a smarter, easier and more enjoyable way to learn.
+            Explore interactive activities, take quizzes and track your
+            learning progress.
+        </p>
+
+        <a href="#loginSection" class="hero-button">
+            Start Learning
+        </a>
+
+    </div>
+
+</section>
+
+  
+
+   
+
+        <!-- ABOUT US SECTION -->
+
+<section id="about" class="about-section">
+
+    <h2>About Us 💡</h2>
+
+    <p>
+        Our Learning Platform is designed to make education
+        interactive, accessible and enjoyable for students.
+        We combine learning activities, quizzes and progress
+        tracking to create a better learning experience.
+    </p>
+
+</section>
+        
+<!-- FEATURES SECTION -->
+
+<section id="features" class="features-section">
+
+    <h2>Our Features ✨</h2>
+
+    <div class="features-grid">
+
+        <div class="feature-card">
+            <h3>📚 Interactive Activities</h3>
+            <p>Explore interesting learning activities designed for students.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>📝 Online Quizzes</h3>
+            <p>Test your knowledge through interactive quizzes.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>📊 Progress Tracking</h3>
+            <p>Monitor your learning progress and celebrate achievements.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>🎥 Learning Recordings</h3>
+            <p>Support learning with recorded quiz sessions.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT US SECTION -->
+
+<section id="contact" class="contact-section">
+
+    <h2>Contact Us 📩</h2>
+
+    <p>
+        Have questions or suggestions? We would love to hear from you!
+    </p>
+
+    <p>
+        Email:
+        <a href="mailto:learningplatform2325@gmail.com">
+            learningplatform2325@gmail.com
+        </a>
+    </p>
+
+</section>
+
+
+    <!-- MAIN CONTAINER -->
+
+    <div class="container">
+
+        <!-- SIGN IN -->
+
+        <div id="loginSection">
+
+            <h1>
+                Computer-Based Learning Tool
+            </h1>
+
+            <p class="subtitle">
+                An Interactive and Inclusive Learning Platform
+            </p>
+
+            <div class="login-box">
+
+                <h2>
+                    🔐 Sign In
+                </h2>
+
+                <p>
+                    Please sign in to continue
+                </p>
+
+                <div class="input-group">
+
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Enter Username">
+
+                </div>
+
+                <div class="input-group">
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter Password">
+
+                </div>
+
+                <button
+                    class="login"
+                    onclick="signIn()">
+
+                    Sign In
+
+                </button>
+
+                <button
+                    class="create"
+                    onclick="createAccount()">
+
+                    Create Account
+
+                </button>
+
+                <p id="message"></p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <p>© 2026 Learning Platform. All Rights Reserved.</p>
+
+    <p>Learn • Explore • Achieve 🎓</p>
+
+</footer>
+
+    <script>
+
+         async function signIn() {
+
+            const username =
+                document.getElementById("username").value.trim();
+
+            const password =
+                document.getElementById("password").value;
+
+            const message =
+                document.getElementById("message");
+
+
+            // Check empty fields
+
+            if (username === "" || password === "") {
+
+                message.style.color = "red";
+
+                message.innerHTML =
+                    "⚠️ Please enter username and password.";
+
+                return;
+            }
+
+
+            // Login using backend
+
+let account;
+
+try {
+
+    const response = await fetch(
+       "/api/login",
+        {
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                username: username,
+                password: password
+            })
+        }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+
+        message.style.color = "red";
+
+        message.innerHTML =
+            "❌ " + result.message;
+
+        return;
+    }
+
+    account = result.user;
+
+} catch (error) {
+
+    message.style.color = "red";
+
+    message.innerHTML =
+        "❌ Cannot connect to the backend.";
+
+    return;
+}
+
+            // Save login information
+
+            sessionStorage.setItem(
+                "firstSignIn",
+                "true"
+            );
+
+            sessionStorage.setItem(
+                "loggedInUsername",
+                account.username
+            );
+
+            sessionStorage.setItem(
+                "loggedInRole",
+                account.role
+            );
+
+
+            // =========================
+            // STUDENT ACCOUNT
+            // =========================
+
+            if (account.role === "student") {
+
+                // Check that age was saved
+
+                if (!account.age) {
+
+                    message.style.color = "red";
+
+                    message.innerHTML =
+                        "⚠️ Student age is not available.";
+
+                    return;
+                }
+
+
+                // Save student's selected age
+
+                sessionStorage.setItem(
+                    "selectedAge",
+                    account.age
+                );
+
+
+                // Open Learning Activities
+                // using the saved age
+
+                window.location.href =
+                    "learning-activities.html?age=" +
+                    encodeURIComponent(account.age);
+
+                return;
+            }
+
+
+            // =========================
+            // TEACHER ACCOUNT
+            // =========================
+
+            if (account.role === "teacher") {
+
+                window.location.href =
+                    "teacher-dashboard.html";
+
+                return;
+            }
+
+
+            // Invalid account type
+
+            message.style.color = "red";
+
+            message.innerHTML =
+                "❌ Invalid account type.";
+
+        }
+
+
+        // =========================
+        // CREATE ACCOUNT
+        // =========================
+
+        function createAccount() {
+
+            window.location.href =
+                "create-account.html";
+
+        }
+
+    </script>
+
+</body>
+
+</html>
